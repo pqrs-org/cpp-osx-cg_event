@@ -23,3 +23,11 @@ If you use this library, also configure your project as follows:
 
 - Add `src/pqrs/osx/cg_event/PQRSOSXCGEventImpl.swift`
 - Add `include/pqrs/osx/cg_event/impl/Bridging-Header.h` as Bridging Header
+
+## Refreshing vendored dependencies
+
+Run the following command from the repository root.
+
+```shell
+make -C vendor update
+```
