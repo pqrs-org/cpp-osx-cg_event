@@ -63,6 +63,17 @@ int main() {
            std::optional<pqrs::osx::cg_event::key_code::value_t>(pqrs::osx::cg_event::key_code::generic_desktop_do_not_disturb));
   };
 
+  "make_key_code rejects an unmapped usage before keypad comma"_test = [] {
+    using namespace pqrs;
+    using namespace pqrs::osx::cg_event;
+
+    expect(!make_key_code(hid::usage_page::keyboard_or_keypad,
+                          hid::usage::keyboard_or_keypad::keyboard_locking_scroll_lock));
+    expect(make_key_code(hid::usage_page::keyboard_or_keypad,
+                         hid::usage::keyboard_or_keypad::keypad_comma) ==
+           std::optional(key_code::keypad_comma));
+  };
+
   "make_usage_pair"_test = [] {
     expect(pqrs::osx::cg_event::make_usage_pair(pqrs::osx::cg_event::key_code::keyboard_a) ==
            std::optional<pqrs::hid::usage_pair>(pqrs::hid::usage_pair(pqrs::hid::usage_page::keyboard_or_keypad,
