@@ -44,9 +44,15 @@ inline void post_event(CGEventType mouse_type,
                        const CGPoint& mouse_cursor_position,
                        CGMouseButton mouse_button,
                        int click_count) noexcept {
-  if (auto e = cf::adopt_cf_ptr(CGEventCreateMouseEvent(nullptr, mouse_type, mouse_cursor_position, mouse_button))) {
-    CGEventSetIntegerValueField(*e, kCGMouseEventClickState, click_count);
-    CGEventPost(kCGHIDEventTap, *e);
+  if (auto e = cf::adopt_cf_ptr(CGEventCreateMouseEvent(nullptr,
+                                                        mouse_type,
+                                                        mouse_cursor_position,
+                                                        mouse_button))) {
+    CGEventSetIntegerValueField(*e,
+                                kCGMouseEventClickState,
+                                click_count);
+    CGEventPost(kCGHIDEventTap,
+                *e);
   }
 }
 

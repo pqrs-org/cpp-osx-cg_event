@@ -212,7 +212,8 @@ constexpr value_t generic_desktop_do_not_disturb(0xb2);
 
 namespace impl {
 #define PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(name) \
-  {hid::usage::keyboard_or_keypad::name, name}
+  {hid::usage::keyboard_or_keypad::name,      \
+   name}
 
 constexpr auto usage_page_keyboard_or_keypad_map = cg_event::impl::make_usage_map<value_t>({
     PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(keyboard_a),
@@ -394,7 +395,8 @@ constexpr auto usage_page_keyboard_or_keypad_map = cg_event::impl::make_usage_ma
 //
 
 #define PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(name) \
-  {hid::usage::consumer::name, consumer_##name}
+  {hid::usage::consumer::name,                \
+   consumer_##name}
 
 constexpr auto usage_page_consumer_map = cg_event::impl::make_usage_map<value_t>({
     PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(voice_command),
@@ -407,7 +409,8 @@ constexpr auto usage_page_consumer_map = cg_event::impl::make_usage_map<value_t>
 //
 
 #define PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(name) \
-  {hid::usage::apple_vendor_keyboard::name, apple_vendor_keyboard_##name}
+  {hid::usage::apple_vendor_keyboard::name,   \
+   apple_vendor_keyboard_##name}
 
 constexpr auto usage_page_apple_vendor_keyboard_map = cg_event::impl::make_usage_map<value_t>({
     PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(spotlight),
@@ -424,7 +427,8 @@ constexpr auto usage_page_apple_vendor_keyboard_map = cg_event::impl::make_usage
 //
 
 #define PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(name) \
-  {hid::usage::apple_vendor_top_case::name, apple_vendor_top_case_##name}
+  {hid::usage::apple_vendor_top_case::name,   \
+   apple_vendor_top_case_##name}
 
 constexpr auto usage_page_apple_vendor_top_case_map = cg_event::impl::make_usage_map<value_t>({
     PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(keyboard_fn),
@@ -437,7 +441,8 @@ constexpr auto usage_page_apple_vendor_top_case_map = cg_event::impl::make_usage
 //
 
 #define PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(name) \
-  {hid::usage::generic_desktop::name, generic_desktop_##name}
+  {hid::usage::generic_desktop::name,         \
+   generic_desktop_##name}
 
 constexpr auto usage_page_generic_desktop_map = cg_event::impl::make_usage_map<value_t>({
     PQRS_OSX_CG_EVENT_KEY_CODE_PAIR(do_not_disturb),
@@ -450,15 +455,20 @@ constexpr auto usage_page_generic_desktop_map = cg_event::impl::make_usage_map<v
 [[nodiscard]] inline std::optional<key_code::value_t> make_key_code(hid::usage_page::value_t usage_page,
                                                                     hid::usage::value_t usage) noexcept {
   if (usage_page == hid::usage_page::keyboard_or_keypad) {
-    return impl::find_mapped_value(key_code::impl::usage_page_keyboard_or_keypad_map, usage);
+    return impl::find_mapped_value(key_code::impl::usage_page_keyboard_or_keypad_map,
+                                   usage);
   } else if (usage_page == hid::usage_page::consumer) {
-    return impl::find_mapped_value(key_code::impl::usage_page_consumer_map, usage);
+    return impl::find_mapped_value(key_code::impl::usage_page_consumer_map,
+                                   usage);
   } else if (usage_page == hid::usage_page::apple_vendor_keyboard) {
-    return impl::find_mapped_value(key_code::impl::usage_page_apple_vendor_keyboard_map, usage);
+    return impl::find_mapped_value(key_code::impl::usage_page_apple_vendor_keyboard_map,
+                                   usage);
   } else if (usage_page == hid::usage_page::apple_vendor_top_case) {
-    return impl::find_mapped_value(key_code::impl::usage_page_apple_vendor_top_case_map, usage);
+    return impl::find_mapped_value(key_code::impl::usage_page_apple_vendor_top_case_map,
+                                   usage);
   } else if (usage_page == hid::usage_page::generic_desktop) {
-    return impl::find_mapped_value(key_code::impl::usage_page_generic_desktop_map, usage);
+    return impl::find_mapped_value(key_code::impl::usage_page_generic_desktop_map,
+                                   usage);
   }
 
   return std::nullopt;
@@ -472,16 +482,26 @@ constexpr auto usage_page_generic_desktop_map = cg_event::impl::make_usage_map<v
   // - apple_vendor_top_case_keyboard_fn == key_code::value_t(0x3f)
   // - apple_vendor_keyboard_function    == key_code::value_t(0x3f)
 
-  if (auto usage = impl::find_usage(key_code::impl::usage_page_keyboard_or_keypad_map, key_code)) {
-    return hid::usage_pair(hid::usage_page::keyboard_or_keypad, *usage);
-  } else if (auto usage = impl::find_usage(key_code::impl::usage_page_consumer_map, key_code)) {
-    return hid::usage_pair(hid::usage_page::consumer, *usage);
-  } else if (auto usage = impl::find_usage(key_code::impl::usage_page_apple_vendor_top_case_map, key_code)) {
-    return hid::usage_pair(hid::usage_page::apple_vendor_top_case, *usage);
-  } else if (auto usage = impl::find_usage(key_code::impl::usage_page_apple_vendor_keyboard_map, key_code)) {
-    return hid::usage_pair(hid::usage_page::apple_vendor_keyboard, *usage);
-  } else if (auto usage = impl::find_usage(key_code::impl::usage_page_generic_desktop_map, key_code)) {
-    return hid::usage_pair(hid::usage_page::generic_desktop, *usage);
+  if (auto usage = impl::find_usage(key_code::impl::usage_page_keyboard_or_keypad_map,
+                                    key_code)) {
+    return hid::usage_pair(hid::usage_page::keyboard_or_keypad,
+                           *usage);
+  } else if (auto usage = impl::find_usage(key_code::impl::usage_page_consumer_map,
+                                           key_code)) {
+    return hid::usage_pair(hid::usage_page::consumer,
+                           *usage);
+  } else if (auto usage = impl::find_usage(key_code::impl::usage_page_apple_vendor_top_case_map,
+                                           key_code)) {
+    return hid::usage_pair(hid::usage_page::apple_vendor_top_case,
+                           *usage);
+  } else if (auto usage = impl::find_usage(key_code::impl::usage_page_apple_vendor_keyboard_map,
+                                           key_code)) {
+    return hid::usage_pair(hid::usage_page::apple_vendor_keyboard,
+                           *usage);
+  } else if (auto usage = impl::find_usage(key_code::impl::usage_page_generic_desktop_map,
+                                           key_code)) {
+    return hid::usage_pair(hid::usage_page::generic_desktop,
+                           *usage);
   }
 
   return std::nullopt;

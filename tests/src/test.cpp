@@ -146,7 +146,8 @@ int main() {
     if (auto event = pqrs::cf::adopt_cf_ptr(CGEventCreateKeyboardEvent(nullptr,
                                                                        static_cast<CGKeyCode>(type_safe::get(pqrs::osx::cg_event::key_code::keyboard_a)),
                                                                        true))) {
-      CGEventSetType(*event, kCGEventFlagsChanged);
+      CGEventSetType(*event,
+                     kCGEventFlagsChanged);
 
       expect(pqrs::osx::cg_event::make_usage_pair(*event) ==
              std::optional<pqrs::hid::usage_pair>(pqrs::hid::usage_pair(pqrs::hid::usage_page::keyboard_or_keypad,

@@ -14,7 +14,8 @@
 }
 
 - (IBAction)click0x0:(id)sender {
-  pqrs::osx::cg_event::mouse::post_single_click(CGPointZero, kCGMouseButtonLeft);
+  pqrs::osx::cg_event::mouse::post_single_click(CGPointZero,
+                                                kCGMouseButtonLeft);
 }
 
 @end

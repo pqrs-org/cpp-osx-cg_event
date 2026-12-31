@@ -31,7 +31,8 @@ namespace pqrs::osx::cg_event {
   }
 
   uint8_t value = 0;
-  if (pqrs_osx_cg_event_get_aux_control_button_event_type(event, &value)) {
+  if (pqrs_osx_cg_event_get_aux_control_button_event_type(event,
+                                                          &value)) {
     switch (value) {
       case NX_KEYDOWN:
         return event_type::key_down;
@@ -57,14 +58,16 @@ namespace pqrs::osx::cg_event {
     case kCGEventKeyUp:
     case kCGEventFlagsChanged:
       return make_usage_pair(key_code::value_t(static_cast<uint16_t>(
-          CGEventGetIntegerValueField(event, kCGKeyboardEventKeycode))));
+          CGEventGetIntegerValueField(event,
+                                      kCGKeyboardEventKeycode))));
 
     default:
       break;
   }
 
   uint16_t value = 0;
-  if (pqrs_osx_cg_event_get_aux_control_button(event, &value)) {
+  if (pqrs_osx_cg_event_get_aux_control_button(event,
+                                               &value)) {
     return make_usage_pair(aux_control_button::value_t(value));
   }
 

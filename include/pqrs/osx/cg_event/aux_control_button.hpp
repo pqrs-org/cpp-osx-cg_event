@@ -49,41 +49,65 @@ constexpr value_t illumination_toggle(NX_KEYTYPE_ILLUMINATION_TOGGLE);
 
 namespace impl {
 constexpr auto usage_page_keyboard_or_keypad_map = cg_event::impl::make_usage_map<value_t>({
-    {hid::usage::keyboard_or_keypad::keyboard_power, power},
-    {hid::usage::keyboard_or_keypad::keyboard_mute, mute},
-    {hid::usage::keyboard_or_keypad::keyboard_volume_up, sound_up},
-    {hid::usage::keyboard_or_keypad::keyboard_volume_down, sound_down},
+    {hid::usage::keyboard_or_keypad::keyboard_power,
+     power},
+    {hid::usage::keyboard_or_keypad::keyboard_mute,
+     mute},
+    {hid::usage::keyboard_or_keypad::keyboard_volume_up,
+     sound_up},
+    {hid::usage::keyboard_or_keypad::keyboard_volume_down,
+     sound_down},
 });
 
 constexpr auto usage_page_consumer_map = cg_event::impl::make_usage_map<value_t>({
     // hid::usage_page::consumer::consumer_control
-    {hid::usage::consumer::power, power},
-    {hid::usage::consumer::display_brightness_increment, brightness_up},
-    {hid::usage::consumer::display_brightness_decrement, brightness_down},
-    {hid::usage::consumer::fast_forward, fast},
-    {hid::usage::consumer::rewind, rewind},
-    {hid::usage::consumer::scan_next_track, next},
-    {hid::usage::consumer::scan_previous_track, previous},
-    {hid::usage::consumer::eject, eject},
-    {hid::usage::consumer::play_or_pause, play},
-    {hid::usage::consumer::mute, mute},
-    {hid::usage::consumer::volume_increment, sound_up},
-    {hid::usage::consumer::volume_decrement, sound_down},
+    {hid::usage::consumer::power,
+     power},
+    {hid::usage::consumer::display_brightness_increment,
+     brightness_up},
+    {hid::usage::consumer::display_brightness_decrement,
+     brightness_down},
+    {hid::usage::consumer::fast_forward,
+     fast},
+    {hid::usage::consumer::rewind,
+     rewind},
+    {hid::usage::consumer::scan_next_track,
+     next},
+    {hid::usage::consumer::scan_previous_track,
+     previous},
+    {hid::usage::consumer::eject,
+     eject},
+    {hid::usage::consumer::play_or_pause,
+     play},
+    {hid::usage::consumer::mute,
+     mute},
+    {hid::usage::consumer::volume_increment,
+     sound_up},
+    {hid::usage::consumer::volume_decrement,
+     sound_down},
     // hid::usage_page::consumer::ac_pan
 });
 
 constexpr auto usage_page_apple_vendor_keyboard_map = cg_event::impl::make_usage_map<value_t>({
-    {hid::usage::apple_vendor_keyboard::brightness_up, brightness_up},
-    {hid::usage::apple_vendor_keyboard::brightness_down, brightness_down},
+    {hid::usage::apple_vendor_keyboard::brightness_up,
+     brightness_up},
+    {hid::usage::apple_vendor_keyboard::brightness_down,
+     brightness_down},
 });
 
 constexpr auto usage_page_apple_vendor_top_case_map = cg_event::impl::make_usage_map<value_t>({
-    {hid::usage::apple_vendor_top_case::brightness_up, brightness_up},
-    {hid::usage::apple_vendor_top_case::brightness_down, brightness_down},
-    {hid::usage::apple_vendor_top_case::video_mirror, vidmirror},
-    {hid::usage::apple_vendor_top_case::illumination_toggle, illumination_toggle},
-    {hid::usage::apple_vendor_top_case::illumination_up, illumination_up},
-    {hid::usage::apple_vendor_top_case::illumination_down, illumination_down},
+    {hid::usage::apple_vendor_top_case::brightness_up,
+     brightness_up},
+    {hid::usage::apple_vendor_top_case::brightness_down,
+     brightness_down},
+    {hid::usage::apple_vendor_top_case::video_mirror,
+     vidmirror},
+    {hid::usage::apple_vendor_top_case::illumination_toggle,
+     illumination_toggle},
+    {hid::usage::apple_vendor_top_case::illumination_up,
+     illumination_up},
+    {hid::usage::apple_vendor_top_case::illumination_down,
+     illumination_down},
 });
 } // namespace impl
 } // namespace aux_control_button
@@ -91,13 +115,17 @@ constexpr auto usage_page_apple_vendor_top_case_map = cg_event::impl::make_usage
 [[nodiscard]] inline std::optional<aux_control_button::value_t> make_aux_control_button(hid::usage_page::value_t usage_page,
                                                                                         hid::usage::value_t usage) noexcept {
   if (usage_page == hid::usage_page::keyboard_or_keypad) {
-    return impl::find_mapped_value(aux_control_button::impl::usage_page_keyboard_or_keypad_map, usage);
+    return impl::find_mapped_value(aux_control_button::impl::usage_page_keyboard_or_keypad_map,
+                                   usage);
   } else if (usage_page == hid::usage_page::consumer) {
-    return impl::find_mapped_value(aux_control_button::impl::usage_page_consumer_map, usage);
+    return impl::find_mapped_value(aux_control_button::impl::usage_page_consumer_map,
+                                   usage);
   } else if (usage_page == hid::usage_page::apple_vendor_keyboard) {
-    return impl::find_mapped_value(aux_control_button::impl::usage_page_apple_vendor_keyboard_map, usage);
+    return impl::find_mapped_value(aux_control_button::impl::usage_page_apple_vendor_keyboard_map,
+                                   usage);
   } else if (usage_page == hid::usage_page::apple_vendor_top_case) {
-    return impl::find_mapped_value(aux_control_button::impl::usage_page_apple_vendor_top_case_map, usage);
+    return impl::find_mapped_value(aux_control_button::impl::usage_page_apple_vendor_top_case_map,
+                                   usage);
   }
 
   return std::nullopt;
@@ -130,14 +158,22 @@ constexpr auto usage_page_apple_vendor_top_case_map = cg_event::impl::make_usage
   //   - apple_vendor_top_case::brightness_down
   //   - apple_vendor_keyboard::brightness_down
 
-  if (auto usage = impl::find_usage(aux_control_button::impl::usage_page_consumer_map, aux_control_button)) {
-    return hid::usage_pair(hid::usage_page::consumer, *usage);
-  } else if (auto usage = impl::find_usage(aux_control_button::impl::usage_page_keyboard_or_keypad_map, aux_control_button)) {
-    return hid::usage_pair(hid::usage_page::keyboard_or_keypad, *usage);
-  } else if (auto usage = impl::find_usage(aux_control_button::impl::usage_page_apple_vendor_top_case_map, aux_control_button)) {
-    return hid::usage_pair(hid::usage_page::apple_vendor_top_case, *usage);
-  } else if (auto usage = impl::find_usage(aux_control_button::impl::usage_page_apple_vendor_keyboard_map, aux_control_button)) {
-    return hid::usage_pair(hid::usage_page::apple_vendor_keyboard, *usage);
+  if (auto usage = impl::find_usage(aux_control_button::impl::usage_page_consumer_map,
+                                    aux_control_button)) {
+    return hid::usage_pair(hid::usage_page::consumer,
+                           *usage);
+  } else if (auto usage = impl::find_usage(aux_control_button::impl::usage_page_keyboard_or_keypad_map,
+                                           aux_control_button)) {
+    return hid::usage_pair(hid::usage_page::keyboard_or_keypad,
+                           *usage);
+  } else if (auto usage = impl::find_usage(aux_control_button::impl::usage_page_apple_vendor_top_case_map,
+                                           aux_control_button)) {
+    return hid::usage_pair(hid::usage_page::apple_vendor_top_case,
+                           *usage);
+  } else if (auto usage = impl::find_usage(aux_control_button::impl::usage_page_apple_vendor_keyboard_map,
+                                           aux_control_button)) {
+    return hid::usage_pair(hid::usage_page::apple_vendor_keyboard,
+                           *usage);
   }
 
   return std::nullopt;
